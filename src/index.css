@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+/* =============================================
+   DESIGN TOKENS
+   ============================================= */
+:root {
+  --bg-primary: #010409;
+  --bg-secondary: #07111f;
+  --bg-surface: #0b1628;
+
+  --color-web: #00aaff;
+  --color-ai: #00ffcc;
+  --color-growth: #ff6b00;
+  --color-creative: #bf00ff;
+
+  --text-primary: #ffffff;
+  --text-secondary: #9fb3c8;
+  --text-subtle: #5f7188;
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-power3: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* =============================================
+   RESET & BASE
+   ============================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto; /* Lenis handles this */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* =============================================
+   TYPOGRAPHY
+   ============================================= */
+.heading-display {
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.heading-xl {
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.heading-lg {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.text-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+
+/* =============================================
+   SCROLLBAR
+   ============================================= */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bg-surface);
+  border-radius: 2px;
+}
+
+/* =============================================
+   UTILITIES
+   ============================================= */
+.section-pad {
+  padding: 8rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .section-pad {
+    padding: 10rem 3rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .section-pad {
+    padding: 12rem 6rem;
+  }
+}
+
+.container-max {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Glow utilities */
+.glow-web { box-shadow: 0 0 40px rgba(0, 170, 255, 0.15); }
+.glow-ai  { box-shadow: 0 0 40px rgba(0, 255, 204, 0.15); }
+.glow-growth { box-shadow: 0 0 40px rgba(255, 107, 0, 0.15); }
+.glow-creative { box-shadow: 0 0 40px rgba(191, 0, 255, 0.15); }
+
+/* Gradient text */
+.gradient-text-ai {
+  background: linear-gradient(135deg, var(--color-ai), var(--color-web));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* =============================================
+   CANVAS / 3D WRAPPER
+   ============================================= */
+.canvas-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* =============================================
+   NOISE OVERLAY
+   ============================================= */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* =============================================
+   SCROLL PROGRESS BAR
+   ============================================= */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-ai), var(--color-web));
+  z-index: 9999;
+  transform-origin: left;
+}
